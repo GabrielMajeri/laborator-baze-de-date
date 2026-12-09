@@ -331,7 +331,7 @@ Pentru exerciții, vom porni de la un tabel **denormalizat** cu împrumuturi de 
     - câte un exemplu concret de **anomalie de inserare**, **actualizare** și **ștergere** (de ex. ce dispare dacă ștergem rezervarea `'RES-005'`?);
     - ce încalcă **1NF**, **2NF** și **3NF** (observați coloana `team_members` și legătura `coordinator_name -> coordinator_email`).
 
-3. Desenați diagrama ER (în [dbdiagram.io](https://dbdiagram.io/), [drawDB](https://www.drawdb.app/) sau pe hârtie) pentru schema normalizată în **3NF**, definind entități separate pentru: `coordinators`, `teams`, `students`, `equipment`, `reservations` și `reservation_items`.
+3. Desenați diagrama ER (în [dbdiagram.io](https://dbdiagram.io/), [drawDB](https://www.drawdb.app/) sau pe hârtie) pentru schema normalizată în **3NF**, definind entități separate pentru: `coordinators`, `teams`, `students`, `team_members`, `equipment`, `reservations` și `reservation_items`.
 
 4. În baza de date `lab5`, creați o schemă separată folosind `CREATE SCHEMA normalized;`, activați-o și executați comenzile `CREATE TABLE` pentru cele 6 tabele proiectate la exercițiul 3, incluzând constrângeri potrivite (`PRIMARY KEY`, `FOREIGN KEY` cu `ON DELETE ...`, `NOT NULL`, `UNIQUE`, și un `CHECK` pentru `returned_at IS NULL OR returned_at >= borrowed_at`).
 
