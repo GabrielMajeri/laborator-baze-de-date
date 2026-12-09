@@ -126,12 +126,12 @@ Principalele anomalii care pot apărea la execuția concurentă sunt:
         participant B as Sesiunea B
 
         Note over DB: available_qty = 10
-        A->>DB: BEGIN; SELECT available_qty (primește 10)
-        B->>DB: BEGIN; SELECT available_qty (primește 10)
+        A->>DB: BEGIN / SELECT available_qty (primește 10)
+        B->>DB: BEGIN / SELECT available_qty (primește 10)
         Note over A: Vrea să comande 3 bucăți (10 - 3 = 7)
         Note over B: Vrea să comande 3 bucăți (10 - 3 = 7)
-        A->>DB: UPDATE ... SET available_qty = 7; COMMIT;
-        B->>DB: UPDATE ... SET available_qty = 7; COMMIT;
+        A->>DB: UPDATE ... SET available_qty = 7 + COMMIT
+        B->>DB: UPDATE ... SET available_qty = 7 + COMMIT
         Note over DB: Rezultat final: 7 în loc de 4 (o comandă pierdută!)
     ```
 
@@ -218,15 +218,15 @@ sequenceDiagram
     participant DB as PostgreSQL
     participant B as Sesiunea B
 
-    A->>DB: BEGIN; UPDATE lab_accounts ... WHERE code = 'TEAM-ALPHA';
+    A->>DB: BEGIN / UPDATE lab_accounts ... WHERE code = 'TEAM-ALPHA'
     Note over DB: A deține lock pe TEAM-ALPHA
-    B->>DB: BEGIN; UPDATE lab_accounts ... WHERE code = 'TEAM-BETA';
+    B->>DB: BEGIN / UPDATE lab_accounts ... WHERE code = 'TEAM-BETA'
     Note over DB: B deține lock pe TEAM-BETA
-    A->>DB: UPDATE lab_accounts ... WHERE code = 'TEAM-BETA';
+    A->>DB: UPDATE lab_accounts ... WHERE code = 'TEAM-BETA'
     Note over A,DB: A așteaptă după B!
-    B->>DB: UPDATE lab_accounts ... WHERE code = 'TEAM-ALPHA';
+    B->>DB: UPDATE lab_accounts ... WHERE code = 'TEAM-ALPHA'
     Note over B,DB: B așteaptă după A -> ciclu!
-    DB-->>B: ERROR: deadlock detected (40P01) -> ROLLBACK automat
+    DB-->>B: ERROR deadlock detected (40P01) -> ROLLBACK automat
     Note over A,DB: A își poate continua execuția
 ```
 
