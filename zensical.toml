@@ -19,6 +19,7 @@ nav = [
   { "Laboratorul 5" = "laboratorul-5.md" },
   { "Laboratorul 6" = "laboratorul-6.md" },
   { "Laboratorul 7" = "laboratorul-7.md" },
+  { "Laboratorul 8" = "laboratorul-8.md" },
 ]
 
 extra_javascript = [
